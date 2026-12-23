@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { ListingCard, ListingGrid } from "@/components/listing";
+import { Ring } from "@/components/visuals";
 import { Empty, formatDate, Page, Stat, Status } from "@/components/ui";
 import { profileCompletion, today } from "@/lib/rules";
 import { ensureDeadlineReminders, studentApplications } from "@/lib/services/applications";
@@ -28,7 +29,7 @@ export default async function StudentDashboard() {
     .slice(0, 5);
   return (
     <Page
-      title={`Welcome, ${actor.name.split(" ")[0]}`}
+      title="Your dashboard"
       actions={
         <Link className="btn" href="/internships">
           Find internships
@@ -36,20 +37,22 @@ export default async function StudentDashboard() {
       }
     >
       {completion.percent < 100 && (
-        <div className="card mb-6">
-          <p className="font-medium">Your profile is {completion.percent}% complete</p>
-          <progress
-            className="mt-2 h-2 w-full accent-[var(--color-brand)]"
-            value={completion.percent}
-            max={100}
-            aria-label="Profile completion"
-          />
-          <p className="muted mt-2">
-            Still missing: {completion.missing.join(", ")}.{" "}
-            <Link className="link" href="/student/profile">
-              Complete your profile
-            </Link>
-          </p>
+        <div className="card mb-6 flex items-center gap-4">
+          <span className="relative grid shrink-0 place-items-center">
+            <Ring share={completion.percent / 100} size={72} label={`Profile ${completion.percent}% complete`} />
+            <span aria-hidden className="absolute font-semibold tabular-nums">
+              {completion.percent}%
+            </span>
+          </span>
+          <div>
+            <p className="font-medium">Your profile is {completion.percent}% complete</p>
+            <p className="muted mt-1">
+              Still missing: {completion.missing.join(", ")}.{" "}
+              <Link className="link" href="/student/profile">
+                Complete your profile
+              </Link>
+            </p>
+          </div>
         </div>
       )}
       <div className="stats">

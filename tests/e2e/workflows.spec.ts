@@ -164,6 +164,10 @@ test("employer reviews, shortlists, interviews; student is notified", async () =
   await expect(student.getByRole("button", { name: "Mark all as read" })).toBeHidden();
   await student.goto(applicationUrl);
   await expect(student.getByText("Video call")).toBeVisible();
+  // The drawn route marks the current stop.
+  await expect(student.getByRole("list", { name: "Application progress" }).locator('[aria-current="step"]')).toHaveText(
+    "Interview",
+  );
   await expect(student.getByText("private-note-marker")).toHaveCount(0);
 });
 

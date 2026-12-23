@@ -2,6 +2,7 @@ import Link from "next/link";
 import { isOpen, label, today } from "@/lib/rules";
 import type { ListingCard as Listing } from "@/lib/services/internships";
 import { formatDate, formatPay, Status } from "./ui";
+import { CompanyMark, DeadlineRing } from "./visuals";
 
 export function Logo({ id, name, size = 44 }: { id: string | null; name: string; size?: number }) {
   return id ? (
@@ -16,30 +17,25 @@ export function Logo({ id, name, size = 44 }: { id: string | null; name: string;
       style={{ width: size, height: size }}
     />
   ) : (
-    <span
-      aria-hidden
-      className="grid shrink-0 place-items-center rounded-md bg-brand-soft font-semibold text-brand-dark"
-      style={{ width: size, height: size }}
-    >
-      {name.charAt(0).toUpperCase()}
-    </span>
+    <CompanyMark name={name} size={size} />
   );
 }
 
 export function ListingCard({ listing: l, note }: { listing: Listing; note?: string }) {
   const open = isOpen(l, l.companyStatus);
   return (
-    <article className="card flex flex-col gap-3 transition-colors hover:border-brand">
+    <article className="card group relative flex flex-col gap-3 transition-[border-color,transform,box-shadow] duration-200 focus-within:border-brand hover:-translate-y-0.5 hover:border-brand hover:shadow-md">
       <div className="flex gap-3">
         <Logo id={l.logoId} name={l.companyName} />
-        <div className="min-w-0">
+        <div className="min-w-0 flex-1">
           <h3 className="font-semibold leading-snug">
-            <Link href={`/internships/${l.id}`} className="hover:underline">
+            <Link href={`/internships/${l.id}`} className="after:absolute after:inset-0 group-hover:underline">
               {l.title}
             </Link>
           </h3>
           <p className="muted">{l.companyName}</p>
         </div>
+        {open && l.deadline && <DeadlineRing deadline={l.deadline} />}
       </div>
       <p className="muted">
         {l.location} · {l.location.toLowerCase() !== l.arrangement && `${label(l.arrangement)} · `}{" "}

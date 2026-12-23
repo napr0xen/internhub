@@ -39,6 +39,9 @@ progress::-webkit-progress-value {
 progress::-moz-progress-bar {
   background: var(--color-brand);
 }
+::placeholder {
+  color: var(--color-muted);
+}
 body {
   background: var(--color-paper);
   color: var(--color-ink);
@@ -76,10 +79,10 @@ a {
     }
   }
   .btn {
-    @apply min-h-11 sm:min-h-9 inline-flex cursor-pointer items-center justify-center gap-2 rounded-md bg-brand px-4 py-2 text-sm font-medium text-white transition-colors hover:bg-brand-dark disabled:cursor-wait disabled:opacity-60;
+    @apply min-h-11 sm:min-h-9 inline-flex cursor-pointer items-center justify-center gap-2 rounded-md bg-brand px-4 py-2 text-sm font-medium text-white transition-[background-color,transform] hover:bg-brand-dark active:scale-[0.97] disabled:cursor-wait disabled:opacity-60;
   }
   .btn-quiet {
-    @apply min-h-11 sm:min-h-9 inline-flex cursor-pointer items-center justify-center rounded-md border border-line bg-white px-4 py-2 text-sm font-medium text-ink transition-colors hover:border-brand hover:text-brand disabled:cursor-wait disabled:opacity-60;
+    @apply min-h-11 sm:min-h-9 inline-flex cursor-pointer items-center justify-center rounded-md border border-line bg-white px-4 py-2 text-sm font-medium text-ink transition-[color,border-color,transform] hover:border-brand hover:text-brand active:scale-[0.97] disabled:cursor-wait disabled:opacity-60;
   }
   .btn-danger {
     @apply min-h-11 sm:min-h-9 inline-flex cursor-pointer items-center justify-center rounded-md border border-red-200 bg-white px-4 py-2 text-sm font-medium text-red-700 transition-colors hover:bg-red-50 disabled:opacity-60;
@@ -98,8 +101,122 @@ a {
   }
 }
 
+/* Motion: everything is visible without it; these only animate the arrival. */
+.draw {
+  stroke-dasharray: 1;
+  animation: draw 0.9s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+.arrive {
+  animation: pop 0.35s 0.8s cubic-bezier(0.22, 1, 0.36, 1) both;
+  transform-origin: center;
+  transform-box: fill-box;
+}
+.ring-arc {
+  animation: fade 0.6s ease-out both;
+}
+.rise {
+  animation: rise 0.3s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+.grow {
+  animation: grow 0.7s cubic-bezier(0.22, 1, 0.36, 1) both;
+  transform-origin: left;
+}
+details[open] > :not(summary) {
+  animation: rise 0.25s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+.mark-line {
+  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+}
+article:hover .mark-line,
+a:hover .mark-line {
+  transform: translateY(5px);
+}
+@keyframes draw {
+  from {
+    stroke-dashoffset: 1;
+  }
+}
+@keyframes pop {
+  from {
+    transform: scale(0);
+  }
+}
+@keyframes fade {
+  from {
+    opacity: 0;
+  }
+}
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+}
+@keyframes grow {
+  from {
+    transform: scaleX(0);
+  }
+}
+
+/* The route: vertical on phones, horizontal from md. */
+.journey-track {
+  position: absolute;
+  left: 9px;
+  top: 22px;
+  bottom: 22px;
+  width: 3px;
+  background: rgb(255 255 255 / 0.2);
+}
+.journey-track > span {
+  position: absolute;
+  inset: 0;
+  background: var(--color-accent);
+  transform-origin: top;
+  transform: scaleY(var(--p));
+  transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+}
+@media (min-width: 48rem) {
+  .journey-track {
+    left: 10%;
+    right: 10%;
+    top: 20px;
+    bottom: auto;
+    width: auto;
+    height: 3px;
+  }
+  .journey-track > span {
+    transform-origin: left;
+    transform: scaleX(var(--p));
+  }
+}
+.station {
+  position: relative;
+  z-index: 1;
+  display: block;
+  width: 21px;
+  height: 21px;
+  flex: none;
+  border-radius: 999px;
+  border-width: 4px;
+  transition:
+    background-color 0.25s,
+    border-color 0.25s,
+    transform 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+}
+@media (min-width: 48rem) {
+  .station {
+    margin-top: 11px;
+  }
+}
+.station-here {
+  transform: scale(1.35);
+}
+
 @media (prefers-reduced-motion: reduce) {
-  * {
+  *,
+  *::before,
+  *::after {
     transition: none !important;
+    animation: none !important;
   }
 }

@@ -1,6 +1,7 @@
 import Link from "next/link";
 import type { ReactNode } from "react";
 import { label } from "@/lib/rules";
+import { EmptyRoute } from "./visuals";
 
 export function Page({
   title,
@@ -32,6 +33,7 @@ export function Page({
 export function Empty({ title, children }: { title: string; children?: ReactNode }) {
   return (
     <div className="rounded-lg border border-dashed border-line bg-white p-8 text-center">
+      <EmptyRoute />
       <p className="font-medium">{title}</p>
       {children && <div className="muted mt-2">{children}</div>}
     </div>
@@ -78,7 +80,7 @@ export function Bars({ rows }: { rows: { name: string; value: number }[] }) {
         <li key={r.name} className="grid grid-cols-[8rem_1fr_3rem] items-center gap-3 text-sm">
           <span className="truncate">{r.name}</span>
           <span className="h-3 rounded bg-line/60" aria-hidden>
-            <span className="block h-3 rounded bg-brand" style={{ width: `${(r.value / max) * 100}%` }} />
+            <span className="grow block h-3 rounded bg-brand" style={{ width: `${(r.value / max) * 100}%` }} />
           </span>
           <span className={`text-right tabular-nums ${r.value ? "font-medium" : "text-muted"}`}>{r.value}</span>
         </li>

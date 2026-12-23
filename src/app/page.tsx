@@ -1,6 +1,8 @@
 import Link from "next/link";
 import { ListingCard, ListingGrid, Logo } from "@/components/listing";
+import { Journey } from "@/components/journey";
 import { Empty, formatDate } from "@/components/ui";
+import { DeadlineRing, RouteUnderline } from "@/components/visuals";
 import { getDb, schema } from "@/lib/db";
 import { latestListings, openListing, searchListings } from "@/lib/services/internships";
 import { count, eq } from "drizzle-orm";
@@ -23,12 +25,6 @@ async function platformCounts() {
   ] as const;
 }
 
-const STEPS = [
-  ["Build your profile", "Add your studies, skills and a PDF resume once, and reuse them for every application."],
-  ["Find the right role", "Search by skill, place, work arrangement, pay and deadline."],
-  ["Follow every step", "Every status change is recorded on your application and sent to your notifications."],
-] as const;
-
 export default async function Home() {
   const [featured, counts, byDeadline] = await Promise.all([
     latestListings(6),
@@ -42,9 +38,13 @@ export default async function Home() {
         <div className="wrap grid items-center gap-12 py-12 sm:py-16 lg:grid-cols-[1.2fr_1fr]">
           <div>
             <h1 className="max-w-3xl !text-4xl !leading-tight sm:!text-5xl">
-              Discover opportunities. Build connections. Launch your career.
+              Discover opportunities. Build connections.{" "}
+              <span className="relative inline-block">
+                Launch your career.
+                <RouteUnderline />
+              </span>
             </h1>
-            <p className="mt-4 max-w-xl text-lg text-muted">
+            <p className="mt-7 max-w-xl text-lg text-muted">
               InternHub connects university students seeking internships with companies looking for emerging talent.
             </p>
             <form action="/internships" className="mt-8 flex max-w-2xl flex-col gap-2 sm:flex-row" role="search">
@@ -81,9 +81,12 @@ export default async function Home() {
                         <span className="block truncate text-sm font-semibold">{l.title}</span>
                         <span className="muted block truncate">{l.companyName}</span>
                       </span>
-                      <span className="shrink-0 text-right text-sm font-medium text-accent">
-                        {formatDate(l.deadline)}
-                      </span>
+                      {l.deadline && (
+                        <>
+                          <span className="muted hidden shrink-0 sm:block">{formatDate(l.deadline)}</span>
+                          <DeadlineRing deadline={l.deadline} />
+                        </>
+                      )}
                     </Link>
                   </li>
                 ))}
@@ -110,18 +113,7 @@ export default async function Home() {
         )}
       </section>
       <section className="wrap py-6">
-        <h2 className="mb-4">How InternHub works</h2>
-        <ol className="grid gap-8 md:grid-cols-3">
-          {STEPS.map(([title, body], i) => (
-            <li key={title} className="border-t border-line pt-4">
-              <h3 className="font-semibold">
-                <span className="mr-2 text-accent">{i + 1}.</span>
-                {title}
-              </h3>
-              <p className="muted mt-2">{body}</p>
-            </li>
-          ))}
-        </ol>
+        <Journey />
       </section>
       <section className="wrap grid gap-4 py-6 md:grid-cols-2">
         <div className="card">
