@@ -1,8 +1,9 @@
 import type { NextConfig } from "next";
 
 const config: NextConfig = {
+  agentRules: false, // keep `next dev` from writing AGENTS.md into the repository
   poweredByHeader: false,
-  experimental: { serverActions: { bodySizeLimit: "4.4mb" }, proxyClientMaxBodySize: "4.4mb" },
+  experimental: { agentUpgrade: false, serverActions: { bodySizeLimit: "4.4mb" }, proxyClientMaxBodySize: "4.4mb" },
   async headers() {
     return [
       {
