@@ -4,13 +4,13 @@
 
 InternHub is an internship marketplace and recruitment management application. Students find and apply for internships, companies run their recruitment pipeline, and administrators moderate the platform. It is an independent project and is not affiliated with any other job platform.
 
-![Landing page](docs/screenshots/landing.png)
+## Demo
 
-| Student dashboard                                            | Employer dashboard                                             |
-| ------------------------------------------------------------ | -------------------------------------------------------------- |
-| ![Student dashboard](docs/screenshots/student-dashboard.png) | ![Employer dashboard](docs/screenshots/employer-dashboard.png) |
+![Tour of InternHub: landing page, internship search, student dashboard, employer dashboard](docs/demo/tour.gif)
 
-Screenshots show the local demo data.
+Captured locally with the seeded demo data. Full-size screenshots: [landing](docs/demo/landing.png) · [internship search](docs/demo/internships.png) · [student dashboard](docs/demo/student-dashboard.png) · [employer dashboard](docs/demo/employer-dashboard.png)
+
+To run it, follow [Getting started](#getting-started).
 
 ## Features
 
