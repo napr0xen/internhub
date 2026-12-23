@@ -60,11 +60,11 @@ export default async function Home() {
                 I&rsquo;m hiring interns
               </Link>
             </div>
-            <dl className="mt-10 flex flex-wrap gap-10">
+            <dl className="mt-10 flex flex-wrap gap-x-8 gap-y-2 border-t border-line pt-4">
               {counts.map(([name, value]) => (
-                <div key={name}>
+                <div key={name} className="flex flex-row-reverse items-baseline gap-1.5">
                   <dt className="muted">{name}</dt>
-                  <dd className="text-2xl font-semibold tabular-nums">{value}</dd>
+                  <dd className="text-lg font-semibold tabular-nums">{value}</dd>
                 </div>
               ))}
             </dl>

@@ -30,7 +30,7 @@ export function Nav({ links, children }: { links: readonly (readonly [string, st
             key={href}
             href={href}
             aria-current={path === href ? "page" : undefined}
-            className={`py-2 hover:text-brand ${path === href ? "font-semibold text-brand" : ""}`}
+            className={`py-2 underline-offset-8 hover:text-brand ${path === href ? "text-brand underline decoration-2" : ""}`}
           >
             {text}
           </Link>

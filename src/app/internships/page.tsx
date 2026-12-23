@@ -81,31 +81,6 @@ export default async function Internships({
             </label>
             {select("category", "Category", pairs(CATEGORIES))}
             {select("arrangement", "Work arrangement", pairs(ARRANGEMENTS))}
-            {select("type", "Schedule", pairs(EMPLOYMENT_TYPES))}
-            {select("maxWeeks", "Duration", [
-              ["8", "Up to 8 weeks"],
-              ["12", "Up to 12 weeks"],
-              ["26", "Up to 6 months"],
-            ])}
-            {select("paid", "Compensation", [["1", "Paid only"]])}
-            <label className="block text-sm font-medium">
-              Minimum monthly pay
-              <input name="minPay" type="number" min={0} defaultValue={params.minPay} className="input mt-1" />
-            </label>
-            {select(
-              "posted",
-              "Posted",
-              [
-                ["1", "Last 24 hours"],
-                ["7", "Last 7 days"],
-                ["30", "Last 30 days"],
-              ],
-              "Any time",
-            )}
-            {select("closing", "Deadline", [
-              ["7", "Within 7 days"],
-              ["30", "Within 30 days"],
-            ])}
             {select(
               "sort",
               "Sort by",
@@ -115,6 +90,36 @@ export default async function Internships({
               ],
               "Newest first",
             )}
+            <details open={["type", "maxWeeks", "paid", "minPay", "posted", "closing"].some((k) => k in params)}>
+              <summary className="cursor-pointer py-1 text-sm font-medium text-brand">More filters</summary>
+              <div className="mt-2 space-y-3">
+                {select("type", "Schedule", pairs(EMPLOYMENT_TYPES))}
+                {select("maxWeeks", "Duration", [
+                  ["8", "Up to 8 weeks"],
+                  ["12", "Up to 12 weeks"],
+                  ["26", "Up to 6 months"],
+                ])}
+                {select("paid", "Compensation", [["1", "Paid only"]])}
+                <label className="block text-sm font-medium">
+                  Minimum monthly pay
+                  <input name="minPay" type="number" min={0} defaultValue={params.minPay} className="input mt-1" />
+                </label>
+                {select(
+                  "posted",
+                  "Posted",
+                  [
+                    ["1", "Last 24 hours"],
+                    ["7", "Last 7 days"],
+                    ["30", "Last 30 days"],
+                  ],
+                  "Any time",
+                )}
+                {select("closing", "Deadline", [
+                  ["7", "Within 7 days"],
+                  ["30", "Within 30 days"],
+                ])}
+              </div>
+            </details>
             <div className="flex gap-2">
               <button className="btn flex-1">Apply filters</button>
               <Link href="/internships" className="btn-quiet">

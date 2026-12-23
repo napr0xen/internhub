@@ -52,7 +52,7 @@ export default async function StudentDashboard() {
           </p>
         </div>
       )}
-      <div className="grid grid-cols-2 gap-3 lg:grid-cols-4">
+      <div className="stats">
         <Stat name="Applications" value={applications.length} href="/student/applications" />
         <Stat name="In progress" value={active.length} href="/student/applications" />
         <Stat

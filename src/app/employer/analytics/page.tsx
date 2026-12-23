@@ -35,7 +35,7 @@ export default async function Analytics({ searchParams }: { searchParams: Promis
         </Link>
       ))}
     >
-      <div className="grid gap-3 sm:grid-cols-3">
+      <div className="stats">
         <Stat name="Applications" value={total} />
         <Stat name="Reached shortlist" value={rate(shortlisted, total)} />
         <Stat name="Accepted" value={rate(counts.accepted, total)} />

@@ -31,7 +31,7 @@ export default async function EmployerDashboard() {
         </Link>
       }
     >
-      <div className="grid grid-cols-2 gap-3 lg:grid-cols-4">
+      <div className="stats">
         <Stat name="Total internships" value={listings.length} href="/employer/listings" />
         <Stat name="Published" value={count("published")} href="/employer/listings" />
         <Stat name="Drafts" value={count("draft")} href="/employer/listings" />

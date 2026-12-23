@@ -63,16 +63,10 @@ export const Stat = ({ name, value, href }: { name: string; value: ReactNode; hr
   const body = (
     <>
       <div className="muted">{name}</div>
-      <div className="mt-1 text-2xl font-semibold tabular-nums">{value}</div>
+      <div className={`mt-1 text-2xl font-semibold tabular-nums ${value === 0 ? "text-muted" : ""}`}>{value}</div>
     </>
   );
-  return href ? (
-    <Link href={href} className="card !p-4 hover:border-brand">
-      {body}
-    </Link>
-  ) : (
-    <div className="card !p-4">{body}</div>
-  );
+  return href ? <Link href={href}>{body}</Link> : <div>{body}</div>;
 };
 
 /** Horizontal bars with the number written next to each, so the chart is readable without color or hover. */
@@ -83,10 +77,10 @@ export function Bars({ rows }: { rows: { name: string; value: number }[] }) {
       {rows.map((r) => (
         <li key={r.name} className="grid grid-cols-[8rem_1fr_3rem] items-center gap-3 text-sm">
           <span className="truncate">{r.name}</span>
-          <span className="h-3 rounded bg-paper" aria-hidden>
+          <span className="h-3 rounded bg-line/60" aria-hidden>
             <span className="block h-3 rounded bg-brand" style={{ width: `${(r.value / max) * 100}%` }} />
           </span>
-          <span className="text-right tabular-nums">{r.value}</span>
+          <span className={`text-right tabular-nums ${r.value ? "font-medium" : "text-muted"}`}>{r.value}</span>
         </li>
       ))}
     </ul>

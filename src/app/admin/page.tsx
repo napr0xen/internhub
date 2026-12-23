@@ -11,7 +11,7 @@ export default async function AdminOverview() {
   const [o, t, activity] = await Promise.all([overview(actor), trends(actor), recentActivity(actor)]);
   return (
     <Page title="Platform overview">
-      <div className="grid grid-cols-2 gap-3 lg:grid-cols-4">
+      <div className="stats">
         <Stat name="Students" value={o.students} href="/admin/users?role=student" />
         <Stat name="Employer accounts" value={o.employers} href="/admin/users?role=employer" />
         <Stat name="Companies" value={o.companies} href="/admin/companies" />

@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { isOpen, label } from "@/lib/rules";
+import { isOpen, label, today } from "@/lib/rules";
 import type { ListingCard as Listing } from "@/lib/services/internships";
 import { formatDate, formatPay, Status } from "./ui";
 
@@ -45,12 +45,14 @@ export function ListingCard({ listing: l, note }: { listing: Listing; note?: str
         {l.location} · {l.location.toLowerCase() !== l.arrangement && `${label(l.arrangement)} · `}{" "}
         {label(l.employmentType)} · {l.durationWeeks} weeks
       </p>
-      <p className="text-sm font-medium">{formatPay(l.monthlyPay, l.currency)}</p>
+      <p className="font-semibold">{formatPay(l.monthlyPay, l.currency)}</p>
       {note && <p className="text-sm text-brand">{note}</p>}
       <div className="mt-auto flex items-center justify-between gap-2">
         <span className="badge">{l.category}</span>
         {open ? (
-          <span className="muted">{l.deadline ? `Apply by ${formatDate(l.deadline)}` : "Open"}</span>
+          <span className={l.deadline && l.deadline <= today(14) ? "text-sm font-medium text-accent" : "muted"}>
+            {l.deadline ? `Apply by ${formatDate(l.deadline)}` : "Open"}
+          </span>
         ) : (
           <Status value="closed" />
         )}
@@ -60,5 +62,5 @@ export function ListingCard({ listing: l, note }: { listing: Listing; note?: str
 }
 
 export const ListingGrid = ({ children }: { children: React.ReactNode }) => (
-  <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">{children}</div>
+  <div className="grid gap-4 md:grid-cols-2">{children}</div>
 );

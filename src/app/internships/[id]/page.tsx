@@ -68,8 +68,17 @@ export default async function Internship({ params }: { params: Promise<{ id: str
         </>
       }
     >
-      <div className="grid gap-6 lg:grid-cols-[1fr_20rem]">
-        <div className="space-y-6">
+      <div className="grid gap-6 lg:grid-cols-[1fr_20rem] lg:grid-rows-[auto_1fr]">
+        {/* Phones: the key facts come before the long text. */}
+        <dl className="card grid h-fit grid-cols-2 gap-3 text-sm lg:col-start-2 lg:row-start-1 lg:grid-cols-1">
+          {facts.map(([name, value]) => (
+            <div key={name}>
+              <dt className="text-muted">{name}</dt>
+              <dd className="font-medium">{value}</dd>
+            </div>
+          ))}
+        </dl>
+        <div className="space-y-6 lg:col-start-1 lg:row-span-2 lg:row-start-1">
           <div className="card space-y-5">
             {sections.map(([title, body]) => (
               <section key={title}>
@@ -138,26 +147,16 @@ export default async function Internship({ params }: { params: Promise<{ id: str
             )}
           </section>
         </div>
-        <aside className="space-y-4">
-          <dl className="card space-y-3 text-sm">
-            {facts.map(([name, value]) => (
-              <div key={name}>
-                <dt className="text-muted">{name}</dt>
-                <dd className="font-medium">{value}</dd>
-              </div>
-            ))}
-          </dl>
-          {actor && actor.role !== "admin" && !owner && (
-            <details className="card !p-4 text-sm">
-              <summary className="cursor-pointer font-medium">Report this listing</summary>
-              <div className="mt-3">
-                <ActionForm action={reportAction.bind(null, id)} submit="Send report" submitClass="btn-quiet">
-                  <Field label="What is wrong?" name="reason" rows={3} required />
-                </ActionForm>
-              </div>
-            </details>
-          )}
-        </aside>
+        {actor && actor.role !== "admin" && !owner && (
+          <details className="card h-fit !p-4 text-sm lg:col-start-2">
+            <summary className="cursor-pointer font-medium">Report this listing</summary>
+            <div className="mt-3">
+              <ActionForm action={reportAction.bind(null, id)} submit="Send report" submitClass="btn-quiet">
+                <Field label="What is wrong?" name="reason" rows={3} required />
+              </ActionForm>
+            </div>
+          </details>
+        )}
       </div>
     </Page>
   );
