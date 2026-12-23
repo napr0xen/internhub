@@ -6,6 +6,8 @@ InternHub is an internship marketplace and recruitment management application. S
 
 ## Demo
 
+**[▶ Try the demo](https://napr0xen.github.io/internhub/)** — a static copy of the pages with fictional data. Switch between guest, student, employer and admin at the top; forms do nothing.
+
 ![Tour of InternHub: landing page, internship search, student dashboard, employer dashboard](docs/demo/tour.gif)
 
 Captured locally with the seeded demo data. Full-size screenshots: [landing](docs/demo/landing.png) · [internship search](docs/demo/internships.png) · [student dashboard](docs/demo/student-dashboard.png) · [employer dashboard](docs/demo/employer-dashboard.png)
@@ -150,7 +152,7 @@ npm run db:migrate && npm start
 
 Any host that runs Node.js with a PostgreSQL database works. On Vercel: add a PostgreSQL database from the Marketplace (use its pooled connection string), set `DATABASE_URL` and `APP_URL`, run `npm run db:migrate` against that database, deploy, then create the administrator. Uploads are capped at 4 MB to fit common request limits. Serve the site over HTTPS; session cookies are marked `Secure` in production. `GET /api/health` returns 200 when the database is reachable.
 
-**The project has not been deployed to a public URL.**
+**The full application has not been deployed; the demo link above is a static copy.**
 
 ## Security
 
