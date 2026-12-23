@@ -1,0 +1,94 @@
+@import "tailwindcss";
+
+@theme {
+  --color-ink: #16211f;
+  --color-muted: #55645f;
+  --color-line: #e2e6e1;
+  --color-paper: #f7f7f3;
+  --color-brand: #0e5c4a;
+  --color-brand-dark: #0a4637;
+  --color-brand-soft: #e3f0eb;
+  --color-accent: #b4541f;
+  --font-sans: var(--font-instrument), ui-sans-serif, system-ui, sans-serif;
+}
+
+::selection {
+  background: var(--color-brand);
+  color: white;
+}
+:root {
+  accent-color: var(--color-brand);
+}
+table,
+dl {
+  font-variant-numeric: tabular-nums;
+}
+progress {
+  appearance: none;
+  border: 0;
+  border-radius: 4px;
+  overflow: hidden;
+  background: var(--color-line);
+}
+progress::-webkit-progress-bar {
+  background: var(--color-line);
+}
+progress::-webkit-progress-value {
+  background: var(--color-brand);
+}
+progress::-moz-progress-bar {
+  background: var(--color-brand);
+}
+body {
+  background: var(--color-paper);
+  color: var(--color-ink);
+}
+h1 {
+  @apply text-2xl font-semibold tracking-tight text-balance sm:text-3xl;
+}
+h2 {
+  @apply text-lg font-semibold tracking-tight;
+}
+a {
+  @apply underline-offset-4;
+}
+:focus-visible {
+  outline: 2px solid var(--color-brand);
+  outline-offset: 2px;
+}
+
+@layer components {
+  .wrap {
+    @apply mx-auto w-full max-w-6xl px-4 sm:px-6;
+  }
+  .card {
+    @apply rounded-lg border border-line bg-white p-4 sm:p-6;
+  }
+  .btn {
+    @apply min-h-11 sm:min-h-9 inline-flex cursor-pointer items-center justify-center gap-2 rounded-md bg-brand px-4 py-2 text-sm font-medium text-white transition-colors hover:bg-brand-dark disabled:cursor-wait disabled:opacity-60;
+  }
+  .btn-quiet {
+    @apply min-h-11 sm:min-h-9 inline-flex cursor-pointer items-center justify-center rounded-md border border-line bg-white px-4 py-2 text-sm font-medium text-ink transition-colors hover:border-brand hover:text-brand disabled:cursor-wait disabled:opacity-60;
+  }
+  .btn-danger {
+    @apply min-h-11 sm:min-h-9 inline-flex cursor-pointer items-center justify-center rounded-md border border-red-200 bg-white px-4 py-2 text-sm font-medium text-red-700 transition-colors hover:bg-red-50 disabled:opacity-60;
+  }
+  .input {
+    @apply min-h-11 sm:min-h-9 w-full rounded-md border border-line bg-white px-3 py-2 text-base sm:text-sm focus:border-brand;
+  }
+  .badge {
+    @apply inline-block rounded bg-brand-soft px-2 py-0.5 text-xs font-medium text-brand-dark;
+  }
+  .link {
+    @apply font-medium text-brand underline;
+  }
+  .muted {
+    @apply text-sm text-muted;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    transition: none !important;
+  }
+}
