@@ -1,0 +1,16 @@
+# Local development database only. Do not use these credentials anywhere else.
+services:
+  db:
+    image: postgres:17-alpine
+    environment:
+      POSTGRES_USER: internhub
+      POSTGRES_PASSWORD: internhub
+      POSTGRES_DB: internhub
+    ports: ["127.0.0.1:54329:5432"]
+    volumes: ["internhub-db:/var/lib/postgresql/data"]
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U internhub"]
+      interval: 2s
+      retries: 30
+volumes:
+  internhub-db:
