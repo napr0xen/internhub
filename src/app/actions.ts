@@ -2,6 +2,7 @@
 
 import { revalidatePath } from "next/cache";
 import { redirect } from "next/navigation";
+import { after } from "next/server";
 import { field, run, upload, type FormState } from "@/lib/action";
 import { assertRole } from "@/lib/actor";
 import { AppError } from "@/lib/errors";
@@ -11,6 +12,7 @@ import { apply, withdraw } from "@/lib/services/applications";
 import { getListing, reportListing, setSaved } from "@/lib/services/internships";
 import { markRead } from "@/lib/services/notifications";
 import * as profiles from "@/lib/services/profiles";
+import { email as emailAddress, parse } from "@/lib/validation";
 
 const actor = async () => {
   const a = await getActor();
@@ -22,8 +24,12 @@ const done = () => revalidatePath("/", "layout");
 export async function loginAction(_: FormState, data: FormData) {
   return run(async () => {
     const email = field(data, "email").trim().toLowerCase();
-    await accounts.rateLimit(`login:${email}`, 10, 900);
-    await accounts.rateLimit(`login-ip:${await clientIp()}`, 100, 900);
+    // The strict limit includes the address, so a stranger cannot lock someone out with ten wrong passwords.
+    // The higher per-email ceiling still bounds guessing spread across many addresses.
+    const ip = await clientIp();
+    await accounts.rateLimit(`login-ip:${ip}`, 100, 900);
+    await accounts.rateLimit(`login:${email}:${ip}`, 10, 900);
+    await accounts.rateLimit(`login-email:${email}`, 100, 900);
     const session = await accounts.login(email, field(data, "password"));
     await setSessionCookie(session);
     redirect(home(session.role));
@@ -50,9 +56,10 @@ export async function logoutAction() {
 export async function forgotPasswordAction(_: FormState, data: FormData) {
   return run(async () => {
     await accounts.rateLimit(`reset:${await clientIp()}`, 5, 900);
-    const email = field(data, "email").trim().toLowerCase();
+    const email = parse(emailAddress, field(data, "email"));
     await accounts.rateLimit(`reset-email:${email}`, 3, 900);
-    await accounts.requestPasswordReset(email);
+    // Sent after the response, so timing does not reveal whether the account exists.
+    after(() => accounts.requestPasswordReset(email).catch((error) => console.error("Password reset failed:", error)));
     return "If an account exists for that address, a reset link is on its way.";
   });
 }

@@ -219,6 +219,9 @@ describe("applications and documents", () => {
     await expect(profiles.readDocument(acme, cv)).resolves.toBeTruthy();
     await apps.withdraw(other, id);
     await expect(profiles.readDocument(acme, cv)).rejects.toEqual(status(404));
+    const view = await apps.getApplication(acme, id);
+    expect(view.employer!.candidate).toBe(null);
+    expect(JSON.stringify(view.employer)).not.toContain("ben@example.test");
     await expect(apps.withdraw(other, id)).rejects.toEqual(status(409));
   });
   it("keeps the submitted resume when the profile one is replaced", async () => {

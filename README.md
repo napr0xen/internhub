@@ -156,7 +156,7 @@ Any host that runs Node.js with a PostgreSQL database works. On Vercel: add a Po
 
 - Passwords: salted scrypt. Sessions: random tokens stored only as hashes, `HttpOnly`, `SameSite=Lax`, seven-day expiry, revoked on suspension, password change and reset.
 - Authorization is enforced in the service layer. Other people's records answer "not found".
-- Resumes are readable only by their owner and by the company that received the application, until it is withdrawn. Administrators cannot open them.
+- Resumes are readable only by their owner and by the company that received the application, until it is withdrawn, which also hides the candidate's profile and email from that company. Administrators cannot open them.
 - Uploads are limited in size and identified by their leading bytes. This is not malware scanning.
 - Nonce-based Content Security Policy, frame denial, `nosniff`, HSTS. Server Actions reject cross-origin requests.
 - Database-backed rate limits on sign-in, sign-up, password reset and abuse-prone actions. Per-address limits use the last `X-Forwarded-For` entry, so run behind one proxy that sets or appends it; with more proxies in front, adjust `clientIp`.
@@ -164,7 +164,7 @@ Any host that runs Node.js with a PostgreSQL database works. On Vercel: add a Po
 
 ## Known limitations
 
-- No email address verification, and no notification email apart from password reset.
+- No email address verification, and no notification email apart from password reset. As a result, sign-up tells a visitor when an email is already registered (rate limited).
 - One user per company registration. The data model allows several members, but there is no invitation flow.
 - Files are stored in PostgreSQL. Move them to object storage if volume grows.
 - Keyword search is computed per query; add a full-text index before the catalogue reaches thousands of listings.

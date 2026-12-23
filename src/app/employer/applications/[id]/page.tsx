@@ -11,7 +11,7 @@ export default async function Candidate({ params }: { params: Promise<{ id: stri
   const id = uuidParam((await params).id);
   const data = await orNotFound(getApplication(actor, id));
   const { application: a, listing } = data;
-  const { name, email, profile, notes } = data.employer!;
+  const { name, candidate, notes } = data.employer!;
   const next = EMPLOYER_TRANSITIONS[a.status];
   const mayInterview = a.status === "interview" || canTransition(a.status, "interview");
   return (
@@ -23,38 +23,42 @@ export default async function Candidate({ params }: { params: Promise<{ id: stri
         </span>
       }
     >
-      <section className="card mb-6 flex flex-col gap-4 text-sm sm:flex-row">
-        {profile.photoId && a.status !== "withdrawn" && (
-          // eslint-disable-next-line @next/next/no-img-element
-          <img src={`/files/${profile.photoId}`} alt="" className="size-20 rounded-md object-cover" />
-        )}
-        <div className="space-y-1">
-          <p>
-            <a className="link" href={`mailto:${email}`}>
-              {email}
-            </a>
-          </p>
-          <p>
-            {[
-              profile.degree,
-              profile.major,
-              profile.university,
-              profile.graduationYear && `class of ${profile.graduationYear}`,
-            ]
-              .filter(Boolean)
-              .join(" · ")}
-          </p>
-          <p className="muted">{profile.location}</p>
-          <p className="whitespace-pre-line">{profile.bio}</p>
-          <ul className="flex flex-wrap gap-2">
-            {profile.skills.map((s) => (
-              <li key={s} className="badge">
-                {s}
-              </li>
-            ))}
-          </ul>
-        </div>
-      </section>
+      {!candidate ? (
+        <p className="card muted mb-6">The candidate withdrew, so their details are no longer shared.</p>
+      ) : (
+        <section className="card mb-6 flex flex-col gap-4 text-sm sm:flex-row">
+          {candidate.profile.photoId && (
+            // eslint-disable-next-line @next/next/no-img-element
+            <img src={`/files/${candidate.profile.photoId}`} alt="" className="size-20 rounded-md object-cover" />
+          )}
+          <div className="space-y-1">
+            <p>
+              <a className="link" href={`mailto:${candidate.email}`}>
+                {candidate.email}
+              </a>
+            </p>
+            <p>
+              {[
+                candidate.profile.degree,
+                candidate.profile.major,
+                candidate.profile.university,
+                candidate.profile.graduationYear && `class of ${candidate.profile.graduationYear}`,
+              ]
+                .filter(Boolean)
+                .join(" · ")}
+            </p>
+            <p className="muted">{candidate.profile.location}</p>
+            <p className="whitespace-pre-line">{candidate.profile.bio}</p>
+            <ul className="flex flex-wrap gap-2">
+              {candidate.profile.skills.map((s) => (
+                <li key={s} className="badge">
+                  {s}
+                </li>
+              ))}
+            </ul>
+          </div>
+        </section>
+      )}
 
       <ApplicationBody data={data} />
 

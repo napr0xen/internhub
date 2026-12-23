@@ -158,7 +158,11 @@ export async function getApplication(actor: Actor, id: string) {
   };
   // Internal notes and the candidate profile are loaded for employers only, never filtered out after the fact.
   if (actor.role === "student") return { ...base, employer: null };
-  const [profile] = await db.select().from(studentProfiles).where(eq(studentProfiles.userId, student.id));
+  // Withdrawal ends the company's access to the candidate's current details, not only to the resume.
+  const withdrawn = application.status === "withdrawn";
+  const [profile] = withdrawn
+    ? []
+    : await db.select().from(studentProfiles).where(eq(studentProfiles.userId, student.id));
   const notes = await db
     .select({
       id: applicationNotes.id,
@@ -170,7 +174,8 @@ export async function getApplication(actor: Actor, id: string) {
     .leftJoin(users, eq(users.id, applicationNotes.authorId))
     .where(eq(applicationNotes.applicationId, id))
     .orderBy(desc(applicationNotes.createdAt));
-  return { ...base, employer: { name: student.name, email: student.email, profile, notes } };
+  const candidate = withdrawn ? null : { email: student.email, profile };
+  return { ...base, employer: { name: student.name, candidate, notes } };
 }
 
 type Tx = Parameters<Parameters<ReturnType<typeof getDb>["transaction"]>[0]>[0];

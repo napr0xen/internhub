@@ -211,6 +211,10 @@ test("other users cannot reach private pages or files", async ({ browser }) => {
   await click(forger, "Create account");
   await expect(forger.getByRole("alert").filter({ hasText: "correct" })).toBeVisible();
 
+  // Without a mail provider the production build says so instead of pretending to send.
+  await anonymous.goto("/forgot-password");
+  await expect(anonymous.getByText("not set up on this server")).toBeVisible();
+
   await signIn(anonymous, "nobody@uni.test");
   await expect(anonymous.getByRole("alert").filter({ hasText: "Incorrect email or password" })).toBeVisible();
 
